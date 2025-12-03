@@ -17,7 +17,6 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 		int mid = (leftIndex + rightIndex)/2;
 		Integer candidate = null;
 		Integer resp = null;
-
 		if(leftIndex <= rightIndex){
 			if(array[mid] == x){
 				resp = array[mid];
@@ -37,7 +36,7 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 	private Integer ceil(Integer[] array, int leftIndex, int rightIndex, Integer x){
 		int mid = (leftIndex + rightIndex)/2;
 		Integer candidate = null;
-		Integer resp = null;
+		Integer resp = null; 
 
 		if(leftIndex <= rightIndex){
 			if(array[mid] == x){
@@ -57,21 +56,36 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 
 	@Override
 	public Integer floor(Integer[] array, Integer x) {
-		return floor(array, 0, array.length - 1, x);
+		Integer resp = null;
+		if(array == null){
+		} else {
+			resp = floor(array, 0, array.length - 1, x);
+		}
+		return resp;
 	}
 
 	@Override
 	public Integer ceil(Integer[] array, Integer x) {
-		return ceil(array, 0, array.length - 1, x);
+		Integer resp = null;
+		if(array == null){
+		} else {
+			resp = ceil(array, 0, array.length - 1, x);
+		}
+		return resp;
 	}
 }
 
 
-/*class Main {
+class Main {
 	public static void main(String[] args) {
-		Integer[] array = {2,4,6,8,10};
+		Integer[] array1 = {2,4,6,8,10};
+		Integer[] array2 = {5};
+		Integer[] array3 = {};
 		FloorCeilBinarySearchImpl f = new FloorCeilBinarySearchImpl();
-		System.out.println(f.ceil(array, 6));
+		System.out.println(f.ceil(array1, 6)); // 6
+		System.out.println(f.floor(array2, 6)); // 5
+		System.out.println(f.floor(array3, 6)); // null
+		System.out.println(f.ceil(array3, 6)); // null
+		System.out.println(f.ceil(null, 2));
 	}
 }
-*/
